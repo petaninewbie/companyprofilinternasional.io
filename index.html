@@ -1,0 +1,479 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Informatika: Google Docs Company Profile International</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --brand-color: #2563eb; /* Biru SMK */
+            --accent-color: #f59e0b; /* Kuning semangat */
+            --bg-color: #f3f4f6;
+            --card-bg: #ffffff;
+            --text-main: #1f2937;
+        }
+
+        * { box-sizing: border-box; }
+        
+        body {
+            font-family: 'Poppins', sans-serif;
+            margin: 0;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            display: flex;
+            min-height: 100vh;
+        }
+
+        /* Sidebar Navigasi */
+        aside {
+            width: 260px;
+            background: #1e293b;
+            color: white;
+            padding: 20px;
+            position: fixed;
+            height: 100%;
+            overflow-y: auto;
+        }
+
+        aside h2 {
+            font-size: 1.2rem;
+            text-align: center;
+            border-bottom: 2px solid var(--accent-color);
+            padding-bottom: 10px;
+            margin-bottom: 30px;
+        }
+
+        aside nav a {
+            display: block;
+            color: #cbd5e1;
+            text-decoration: none;
+            padding: 12px 15px;
+            margin-bottom: 8px;
+            border-radius: 8px;
+            transition: 0.3s;
+            font-size: 0.9rem;
+        }
+
+        aside nav a:hover, aside nav a.active {
+            background: var(--brand-color);
+            color: white;
+            font-weight: 600;
+            transform: translateX(5px);
+        }
+
+        /* Area Konten Utama */
+        main {
+            margin-left: 260px;
+            padding: 40px;
+            width: 100%;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        /* Animasi Transisi */
+        section { 
+            display: none; 
+            animation: fadeIn 0.5s ease-in-out; 
+        }
+        section.active { display: block; }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Styling Kartu Materi */
+        .card {
+            background: var(--card-bg);
+            border-radius: 15px;
+            padding: 25px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+            margin-bottom: 20px;
+            border-left: 5px solid var(--brand-color);
+        }
+
+        h1 { color: var(--brand-color); font-weight: 700; }
+        h3 { margin-top: 0; color: #374151; }
+
+        /* Highlight Penting */
+        .badge {
+            background: #dbeafe;
+            color: #1e40af;
+            padding: 4px 8px;
+            border-radius: 4px;
+            font-size: 0.8rem;
+            font-weight: bold;
+        }
+
+        /* Jobsheet Checklist */
+        .task-item {
+            display: flex;
+            align-items: center;
+            background: #f8fafc;
+            padding: 15px;
+            margin-bottom: 10px;
+            border-radius: 8px;
+            border: 1px solid #e2e8f0;
+            cursor: pointer;
+        }
+        .task-item:hover { border-color: var(--brand-color); }
+        .task-item input { margin-right: 15px; transform: scale(1.3); }
+
+        /* Kotak Copy-Paste */
+        .code-box {
+            background: #282c34;
+            color: #abb2bf;
+            padding: 20px;
+            border-radius: 10px;
+            font-family: monospace;
+            position: relative;
+            margin-top: 10px;
+            white-space: pre-wrap;
+        }
+        .copy-btn {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            background: var(--accent-color);
+            border: none;
+            color: white;
+            padding: 5px 15px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+        .copy-btn:active { transform: scale(0.95); }
+
+        /* Quiz Styles */
+        .quiz-option {
+            padding: 12px;
+            margin: 8px 0;
+            background: #f1f5f9;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+        .quiz-option:hover { background: #e2e8f0; }
+        
+        button.action-btn {
+            background: var(--brand-color);
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            border-radius: 50px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            box-shadow: 0 4px 10px rgba(37, 99, 235, 0.3);
+            display: block;
+            margin: 20px auto;
+        }
+
+        /* Responsif untuk HP */
+        @media (max-width: 768px) {
+            aside { display: none; } /* Bisa diganti hamburger menu nanti */
+            main { margin-left: 0; padding: 20px; }
+            body { display: block; }
+            /* Tambahkan menu navigasi sederhana untuk mobile di sini jika perlu */
+        }
+    </style>
+</head>
+<body>
+
+<aside>
+    <h2>Company Profile International<br><small style="font-size: 0.7rem; font-weight: normal; color: #94a3b8;">Kelas X SMK</small></h2>
+    <nav>
+        <a href="#" onclick="switchTab('intro')" class="active">🏠 Pengantar</a>
+        <a href="#" onclick="switchTab('materi')">📚 Materi Inti</a>
+        <a href="#" onclick="switchTab('jobsheet')">🛠️ Jobsheet (Praktik)</a>
+        <a href="#" onclick="switchTab('bahan')">📄 Bahan Praktik</a>
+        <a href="#" onclick="switchTab('evaluasi')">📝 Ujian Kompetensi</a>
+    </nav>
+</aside>
+
+<main>
+    <div class="container">
+        
+        <section id="intro" class="active">
+            <div class="card" style="text-align: center;">
+                <h1>Selamat Datang di Kelas Digital!</h1>
+                <p>Hari ini kita akan belajar *skill* mahal di dunia kerja: <strong>Membuat Dokumen Bisnis Internasional</strong>.</p>
+                <p>Bayangkan kamu bekerja di perusahaan ekspor. Bos kamu minta tolong buatkan profil perusahaan untuk dikirim ke klien di Jepang. Pakai apa? Word? Bisa. Tapi <strong>Google Docs</strong> lebih canggih untuk kerja tim.</p>
+            </div>
+            
+            <div class="card">
+                <h3>Apa yang akan kamu pelajari?</h3>
+                <ul>
+                    <li>✅ Membuat dokumen yang rapi (Standar Kantor).</li>
+                    <li>✅ Menerjemahkan dokumen otomatis (Biar kayak perusahaan Global).</li>
+                    <li>✅ Cara membagikan file ke orang lain tanpa ribet.</li>
+                </ul>
+                <p><em>Siap? Lanjut ke materi!</em></p>
+            </div>
+            
+
+[Image of student using laptop in classroom]
+
+        </section>
+
+        <section id="materi">
+            <h1>Materi Dasar Google Docs</h1>
+            
+            <div class="card">
+                <h3>1. Ukuran Kertas: A4 vs Letter</h3>
+                <p>Di Indonesia dan Eropa, standar kertas resmi adalah <strong>A4</strong>. Kalau kamu pakai "Letter", nanti pas di-print hasilnya kepotong. <br><span class="badge">Tips Kerja</span> Selalu cek <em>Page Setup</em> pertama kali sebelum ngetik!</p>
+            </div>
+
+            <div class="card">
+                <h3>2. Styles (Heading): Jangan Manual!</h3>
+                <p>Jangan tebalkan judul (Bold) dan besarkan font satu-satu. Gunakan fitur <strong>Styles > Heading 1</strong>. </p>
+                <p><strong>Kenapa?</strong></p>
+                <ul>
+                    <li>Konsisten: Semua judul ukurannya sama.</li>
+                    <li>Otomatis: Bisa bikin Daftar Isi (Table of Contents) cuma sekali klik.</li>
+                </ul>
+            </div>
+
+            <div class="card">
+                <h3>3. Fitur Sultan: Translate Document</h3>
+                <p>Google Docs punya mesin penerjemah bawaan. Kamu bisa bikin satu dokumen bahasa Indonesia, lalu minta Google buatkan salinan dalam bahasa Inggris atau Jepang dalam 3 detik. <br>Caranya: <strong>Tools > Translate document</strong>.</p>
+            </div>
+        </section>
+
+        <section id="jobsheet">
+            <h1>Jobsheet: Misi Hari Ini</h1>
+            <p>Selesaikan misi di bawah ini untuk mendapatkan nilai praktik.</p>
+
+            <div class="card">
+                <h3>Skenario:</h3>
+                <p>Kamu adalah staf admin di <strong>PT Nusantara Global Export</strong>. Buatlah profil perusahaan yang rapi, profesional, dan siap dikirim ke klien luar negeri.</p>
+                <hr>
+                
+                <div class="task-item" onclick="toggleTask(this)">
+                    <input type="checkbox"> 
+                    <div>
+                        <strong>1. Siapkan Dokumen</strong><br>
+                        Buka Google Docs Baru -> Beri Nama: "Tugas_NamaKamu_KelasX".
+                    </div>
+                </div>
+
+                <div class="task-item" onclick="toggleTask(this)">
+                    <input type="checkbox"> 
+                    <div>
+                        <strong>2. Atur Kertas (Page Setup)</strong><br>
+                        Menu File > Page Setup. Pilih <strong>A4</strong>. Margin: Atas/Bawah 2.5cm, Kiri 3cm, Kanan 2.5cm.
+                    </div>
+                </div>
+
+                <div class="task-item" onclick="toggleTask(this)">
+                    <input type="checkbox"> 
+                    <div>
+                        <strong>3. Isi Konten (Copy-Paste)</strong><br>
+                        Ambil teks dari menu "Bahan Praktik". Jangan diketik manual biar cepat!
+                    </div>
+                </div>
+
+                <div class="task-item" onclick="toggleTask(this)">
+                    <input type="checkbox"> 
+                    <div>
+                        <strong>4. Rapikan dengan Styles</strong><br>
+                        Blok judul "NUSANTARA GLOBAL EXPORT" -> Ubah jadi <strong>Heading 1</strong>. <br>
+                        Blok sub-judul seperti "About Us" -> Ubah jadi <strong>Heading 2</strong>.
+                    </div>
+                </div>
+
+                <div class="task-item" onclick="toggleTask(this)">
+                    <input type="checkbox"> 
+                    <div>
+                        <strong>5. Sisipkan Tabel & Gambar</strong><br>
+                        Buat tabel 3 kolom untuk data produk. Cari gambar kopi/rempah di Google (Insert > Image > Search Web).
+                    </div>
+                </div>
+
+                <div class="task-item" onclick="toggleTask(this)">
+                    <input type="checkbox"> 
+                    <div>
+                        <strong>6. Misi Rahasia: Translate</strong><br>
+                        Klik Tools > Translate document. Pilih Bahasa Inggris. Lihat hasilnya di tab baru!
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <section id="bahan">
+            <h1>Bahan Praktik (Tinggal Salin)</h1>
+            <p>Gunakan tombol salin di bawah ini untuk memindahkan teks ke Google Docs kamu.</p>
+
+            <div class="card">
+                <h3>Bagian 1: Profil Perusahaan</h3>
+                <div class="code-box" id="text1">
+NUSANTARA GLOBAL EXPORT
+"Membawa Kekayaan Alam Indonesia ke Dunia"
+
+TENTANG KAMI
+Didirikan tahun 2018, kami adalah perusahaan ekspor yang fokus pada komoditas asli Indonesia seperti Kopi Gayo dan Rempah-rempah Maluku. Kami bekerjasama langsung dengan petani lokal agar mereka sejahtera.
+
+VISI KAMI
+Menjadi mitra terpercaya bagi pasar Eropa dan Amerika dalam penyediaan bahan baku organik.
+
+PRODUK UNGGULAN
+1. Kopi Arabika (Gayo & Toraja)
+2. Kayu Manis (Kerinci)
+3. Cengkeh (Maluku)
+                </div>
+                <button class="copy-btn" onclick="copyText('text1')">Salin Teks</button>
+            </div>
+
+            <div class="card">
+                <h3>Bagian 2: Surat Pengantar (Cover Letter)</h3>
+                <div class="code-box" id="text2">
+Kepada Yth,
+Bapak/Ibu Manajer Pembelian
+Global Import Ltd.
+
+Dengan hormat,
+
+Perkenalkan kami dari Nusantara Global Export. Kami melihat perusahaan Bapak/Ibu sedang mencari suplier kopi organik berkualitas tinggi.
+
+Bersama surat ini, kami lampirkan profil perusahaan kami. Kami menjamin produk kami sudah bersertifikat Internasional.
+
+Hormat kami,
+[Nama Kamu]
+Staf Administrasi
+                </div>
+                <button class="copy-btn" onclick="copyText('text2')">Salin Teks</button>
+            </div>
+        </section>
+
+        <section id="evaluasi">
+            <h1>Ujian Kompetensi</h1>
+            <p>Jawab pertanyaan ini untuk membuktikan kamu sudah paham materinya.</p>
+            
+            <div id="quiz-area"></div>
+            
+            <button class="action-btn" onclick="submitQuiz()">Cek Nilai Saya</button>
+            
+            <div id="result-area" class="card" style="display:none; text-align: center; background: #ecfdf5; border-color: #10b981;">
+                <h2 id="score-text"></h2>
+                <p id="feedback-text"></p>
+            </div>
+        </section>
+
+    </div>
+</main>
+
+<script>
+    // Navigasi Tab
+    function switchTab(tabId) {
+        // Sembunyikan semua section
+        document.querySelectorAll('section').forEach(sec => sec.classList.remove('active'));
+        // Hilangkan aktif di sidebar
+        document.querySelectorAll('nav a').forEach(nav => nav.classList.remove('active'));
+        
+        // Munculkan yang dipilih
+        document.getElementById(tabId).classList.add('active');
+        event.currentTarget.classList.add('active');
+    }
+
+    // Fitur Copy Text
+    function copyText(elementId) {
+        const text = document.getElementById(elementId).innerText;
+        navigator.clipboard.writeText(text);
+        alert("Teks berhasil disalin! Silakan Paste (Ctrl+V) di Google Docs.");
+    }
+
+    // Efek Checklist Jobsheet
+    function toggleTask(element) {
+        const checkbox = element.querySelector('input');
+        checkbox.checked = !checkbox.checked;
+        if(checkbox.checked) {
+            element.style.background = "#dbeafe";
+            element.style.borderColor = "#2563eb";
+        } else {
+            element.style.background = "#f8fafc";
+            element.style.borderColor = "#e2e8f0";
+        }
+    }
+
+    // Data Kuis (Disederhanakan untuk SMK)
+    const questions = [
+        {
+            q: "Ukuran kertas standar internasional untuk dokumen resmi adalah...",
+            options: ["F4 (Folio)", "A4", "Letter", "A5"],
+            answer: 1 // A4
+        },
+        {
+            q: "Supaya Daftar Isi bisa muncul otomatis, judul bab harus diformat pakai apa?",
+            options: ["Bold (Tebal)", "Font Size 24", "Heading 1 / Heading 2", "Warna Merah"],
+            answer: 2 // Heading
+        },
+        {
+            q: "Tombol shortcut untuk menyisipkan Link (Tautan) adalah...",
+            options: ["Ctrl + C", "Ctrl + V", "Ctrl + P", "Ctrl + K"],
+            answer: 3 // Ctrl + K
+        },
+        {
+            q: "Kalau mau kirim dokumen ke orang lain tapi dia GAK BOLEH ngedit, pilih akses apa?",
+            options: ["Viewer", "Editor", "Owner", "Hacker"],
+            answer: 0 // Viewer
+        },
+        {
+            q: "Fitur untuk menerjemahkan seluruh dokumen secara instan ada di menu...",
+            options: ["File", "Edit", "Tools", "Insert"],
+            answer: 2 // Tools
+        }
+    ];
+
+    // Render Kuis
+    const quizArea = document.getElementById('quiz-area');
+    questions.forEach((item, index) => {
+        let html = `<div class="card" style="padding: 15px;">
+            <p><strong>${index+1}. ${item.q}</strong></p>`;
+        
+        item.options.forEach((opt, optIndex) => {
+            html += `<div class="quiz-option">
+                <input type="radio" name="q${index}" value="${optIndex}"> ${opt}
+            </div>`;
+        });
+        
+        html += `</div>`;
+        quizArea.innerHTML += html;
+    });
+
+    // Hitung Nilai
+    function submitQuiz() {
+        let score = 0;
+        questions.forEach((item, index) => {
+            const selected = document.querySelector(`input[name="q${index}"]:checked`);
+            if (selected && parseInt(selected.value) === item.answer) {
+                score += 20; // 5 soal x 20 = 100
+            }
+        });
+
+        const resultArea = document.getElementById('result-area');
+        const scoreText = document.getElementById('score-text');
+        const feedbackText = document.getElementById('feedback-text');
+
+        resultArea.style.display = "block";
+        scoreText.innerText = "Nilai Kamu: " + score;
+
+        if (score >= 80) {
+            feedbackText.innerText = "Mantap! Kamu siap kerja di kantor internasional. 😎";
+            resultArea.style.background = "#ecfdf5";
+        } else {
+            feedbackText.innerText = "Jangan menyerah! Coba baca materinya lagi ya. 💪";
+            resultArea.style.background = "#fff1f2";
+        }
+        
+        window.scrollTo(0, document.body.scrollHeight);
+    }
+
+</script>
+
+</body>
+</html>
